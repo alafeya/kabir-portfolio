@@ -2,9 +2,34 @@
 
 import { motion } from "framer-motion";
 import Reveal from "../Components/Reveal";
+import CertificatesSection from "../Components/Certificates";
 import Link from "next/link";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function Home() {
+   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [showContact, setShowContact] = useState(false);
+
+  const sendMessage = (e:any) => {
+    e.preventDefault();
+
+    emailjs.send(
+      "service_dnvafcl",
+      "template_bfo19df",
+      {
+        name: name,
+        email: email,
+        message: message
+      },
+      "zT80Z4Urpv9W4G7BX"
+    )
+    .then(() => {
+      alert("Message sent!");
+    });
+  };
   return (
     <main className="relative bg-[#0b0b12] text-gray-200 min-h-screen px-6 md:px-20 py-24 overflow-hidden">
 
@@ -37,12 +62,57 @@ export default function Home() {
     </motion.p>
 
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.6 }}
-      className="flex justify-center md:justify-start gap-6"
-    >
-      <motion.a
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.6 }}
+  className="flex flex-wrap justify-center md:justify-start gap-4"
+>
+
+  <motion.a
+    href="#projects"
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.95 }}
+    className="px-8 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 text-white font-medium shadow-lg shadow-purple-500/30 hover:shadow-purple-500/60 transition"
+  >
+    View Projects
+  </motion.a>
+
+  <motion.a
+    href="/kabircv.pdf"
+    target="_blank"
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.95 }}
+    className="px-8 py-3 rounded-xl border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition"
+  >
+    Download CV
+  </motion.a>
+
+  <motion.a
+    href="#education"
+    whileHover={{ scale: 1.05 }}
+    className="px-6 py-2 rounded-lg border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition"
+  >
+    Education
+  </motion.a>
+
+  <motion.a
+    href="#certificates"
+    whileHover={{ scale: 1.05 }}
+    className="px-6 py-2 rounded-lg border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition"
+  >
+    Certificates
+  </motion.a>
+
+  <motion.a
+    href="#achievements"
+    whileHover={{ scale: 1.05 }}
+    className="px-6 py-2 rounded-lg border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition"
+  >
+    Achievements
+  </motion.a>
+
+</motion.div>
+      {/* <motion.a
         href="#projects"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
@@ -59,8 +129,8 @@ export default function Home() {
         className="px-8 py-3 rounded-xl border border-purple-500 text-purple-400 hover:bg-purple-500/10 transition"
       >
         Download CV
-      </motion.a>
-    </motion.div>
+      </motion.a> */}
+    {/* </motion.div> */}
   </div>
 
   {/* RIGHT IMAGE — CYBERPUNK STYLE */}
@@ -376,30 +446,203 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+{/* EDUCATION */}
+<Reveal>
+  <section id="education" className="max-w-6xl mx-auto mb-32">
+    <h2 className="text-3xl font-semibold mb-12 text-center text-purple-400">
+      Education
+    </h2>
 
-      {/* CONTACT */}
+    <div className="space-y-6">
+
+      <motion.div
+  whileHover={{ scale: 1.05 }}
+  className="p-8 bg-[#141421] rounded-xl border border-purple-500/20 hover:border-purple-500 transition"
+>
+  <h3 className="text-xl text-blue-400 mb-2">
+    Bachelor of Technology — Computer Science and Engineering
+  </h3>
+
+  <p className="text-gray-400">
+    Lovely Professional University, Punjab, India
+  </p>
+
+  <p className="text-gray-500 mt-2">
+    CGPA: 7.05 | Aug 2023 – Present
+  </p>
+</motion.div>
+
+      <motion.div
+  whileHover={{ scale: 1.05 }}
+  className="p-8 bg-[#141421] rounded-xl border border-purple-500/20 hover:border-purple-500 transition"
+>
+        <h3 className="text-xl text-blue-400 mb-2">
+          Higher Secondary Education
+        </h3>
+
+        <p className="text-gray-400">
+          Mayoor School, Noida, India
+        </p>
+
+        <p className="text-gray-500 mt-2">
+          Completed April 2023
+        </p>
+      </motion.div>
+
+    </div>
+  </section>
+</Reveal>
+
+{/* CERTIFICATES */}
+{/* CERTIFICATES */}
+<Reveal>
+  <section id="certificates" className="mb-32">
+    <CertificatesSection />
+  </section>
+</Reveal>
+
+{/* ACHIEVEMENTS */}
+<Reveal>
+  <section id="achievements" className="max-w-6xl mx-auto mb-32">
+    <h2 className="text-3xl font-semibold mb-12 text-center text-purple-400">
+      Achievements
+    </h2>
+
+    <div className="space-y-6">
+
+      <motion.div
+  whileHover={{ scale: 1.05 }}
+  className="p-8 bg-[#141421] rounded-xl border border-purple-500/20 hover:border-purple-500 transition"
+>
+        <p className="text-gray-300">
+          Qualified for Smart India Hackathon 2025 beyond the college level among 21,000+ participants.
+        </p>
+      </motion.div>
+
+      <motion.div
+  whileHover={{ scale: 1.05 }}
+  className="p-8 bg-[#141421] rounded-xl border border-purple-500/20 hover:border-purple-500 transition"
+>
+        <p className="text-gray-300">
+          Top 10 finish among 300 teams in the Code-A-Haunt Hackathon under my leadership.
+        </p>
+      </motion.div>
+
+    </div>
+  </section>
+</Reveal>
+       {/* CONTACT */}
       <Reveal>
         <section className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-semibold mb-8 text-purple-400">
             Connect
           </h2>
 
-          <div className="space-y-4 text-gray-400">
-            <motion.a whileHover={{ x: 6 }} href="mailto:keswanikabir22@gmail.com" className="block hover:text-purple-400 transition">
-              keswanikabir22@gmail.com
-            </motion.a>
+         <div className="space-y-4 text-gray-400">
 
-            <motion.a whileHover={{ x: 6 }} href="https://github.com/kabirak2" target="_blank" className="block hover:text-purple-400 transition">
-              GitHub
-            </motion.a>
+<div className="flex flex-col items-center gap-4 text-gray-400">
 
-            <motion.a whileHover={{ x: 6 }} href="https://linkedin.com/in/kabirkeswani" target="_blank" className="block hover:text-purple-400 transition">
-              LinkedIn
-            </motion.a>
-          </div>
+<motion.p
+  whileHover={{ x: 6 }}
+  onClick={() => setShowContact(true)}
+  className="cursor-pointer hover:text-purple-400 transition"
+>
+  kabir28keswani@gmail.com
+</motion.p>
+
+  <motion.a
+    whileHover={{ x: 6 }}
+    href="https://github.com/kabirak2"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="cursor-pointer hover:text-purple-400 transition"
+  >
+    GitHub
+  </motion.a>
+
+  <motion.a
+    whileHover={{ x: 6 }}
+    href="https://www.linkedin.com/in/kabirkeswani/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="cursor-pointer hover:text-purple-400 transition"
+  >
+    LinkedIn
+  </motion.a>
+
+</div>
+
+</div>
         </section>
       </Reveal>
+{showContact && (
+  <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50">
 
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, y: 40 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="relative bg-[#141421] border border-purple-500/20 p-8 rounded-2xl w-[420px] shadow-xl shadow-purple-500/10"
+    >
+
+      {/* glow effect */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-blue-500 opacity-20 blur-xl rounded-2xl"></div>
+
+      <div className="relative z-10">
+
+        <h3 className="text-xl text-purple-400 mb-6">
+          Send Message
+        </h3>
+
+        <form onSubmit={sendMessage} className="space-y-4">
+
+          <input
+            type="text"
+            placeholder="Your Name"
+            value={name}
+            onChange={(e)=>setName(e.target.value)}
+            className="w-full p-3 bg-[#0b0b12] border border-purple-500/20 rounded-lg focus:border-purple-400 outline-none"
+          />
+
+          <input
+            type="email"
+            placeholder="Your Email"
+            value={email}
+            onChange={(e)=>setEmail(e.target.value)}
+            className="w-full p-3 bg-[#0b0b12] border border-purple-500/20 rounded-lg focus:border-purple-400 outline-none"
+          />
+
+          <textarea
+            placeholder="Message"
+            value={message}
+            onChange={(e)=>setMessage(e.target.value)}
+            className="w-full p-3 bg-[#0b0b12] border border-purple-500/20 rounded-lg h-28 focus:border-purple-400 outline-none"
+          />
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            type="submit"
+            className="w-full bg-gradient-to-r from-purple-500 to-blue-500 py-3 rounded-lg"
+          >
+            Send Message
+          </motion.button>
+
+        </form>
+
+        <button
+          onClick={() => setShowContact(false)}
+          className="mt-5 text-gray-400 hover:text-purple-400 transition"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </motion.div>
+
+  </div>
+)}
     </main>
   );
 }

@@ -5,9 +5,14 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 export default function NarrativeEngine() {
-  const [integrity, setIntegrity] = useState(0);
-  const [fact, setFact] = useState("");
+const baseTitle = "PURGE";
+const expandedTitle = "Procedural Universe Real Game Engine";
 
+const [titleText, setTitleText] = useState(baseTitle);
+const [index, setIndex] = useState(0);
+const [typing, setTyping] = useState(false);
+const [integrity, setIntegrity] = useState(0);
+const [fact, setFact] = useState("");
   useEffect(() => {
     let value = 0;
     const interval = setInterval(() => {
@@ -19,12 +24,59 @@ export default function NarrativeEngine() {
       setIntegrity(value);
     }, 30);
   }, []);
+  useEffect(() => {
+  if (!typing) return;
 
-  const fetchFact = async () => {
-    const res = await fetch("https://api.quotable.io/random");
-    const data = await res.json();
-    setFact(data.content);
-  };
+  if (index <= expandedTitle.length) {
+    const timeout = setTimeout(() => {
+      setTitleText(expandedTitle.slice(0, index));
+      setIndex((prev) => prev + 1);
+    }, 35);
+
+    return () => clearTimeout(timeout);
+  }
+}, [index, typing]);
+const startTyping = () => {
+  setIndex(0);
+  setTyping(true);
+};
+
+const resetTitle = () => {
+  setTyping(false);
+  setTitleText(baseTitle);
+};
+// const typeWriter = () => {
+//   if (typing) return;
+
+//   setTyping(true);
+//   setTitleText("");
+
+//   let i = 0;
+
+//   const interval = setInterval(() => {
+//     if (i >= expandedTitle.length) {
+//       clearInterval(interval);
+//       setTyping(false);
+//       return;
+//     }
+
+//     setTitleText((prev) => prev + expandedTitle[i]);
+//     i++;
+//   }, 35);
+// };
+// const resetTitle = () => {
+//   setTitleText(baseTitle);
+// };
+
+// const resetTitle = () => {
+//   setTitleText(baseTitle);
+// };
+
+  // const fetchFact = async () => {
+  //   const res = await fetch("https://api.quotable.io/random");
+  //   const data = await res.json();
+  //   setFact(data.content);
+  // };
 
   return (
     <motion.main
@@ -45,9 +97,14 @@ export default function NarrativeEngine() {
         </motion.div>
       </Link>
 
-      <h1 className="text-4xl font-bold mb-8 text-blue-400">
-        PURGE — Procedural Narrative Engine
-      </h1>
+     <h1
+  onMouseEnter={startTyping}
+  onMouseLeave={resetTitle}
+  className="text-4xl font-bold mb-8 text-blue-400 cursor-default"
+>
+  {titleText}
+  <span className="animate-pulse">|</span>
+</h1>
 
       <p className="max-w-3xl text-gray-400 mb-10">
         Deterministic world-state engine modeling canon truths,
@@ -69,16 +126,21 @@ export default function NarrativeEngine() {
       </div>
 
       {/* Narrative Simulation */}
-      <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={fetchFact}
-        className="px-6 py-3 bg-blue-500 rounded-lg mb-8"
-      >
-        Simulate Narrative Event
-      </motion.button>
+      <a
+  href="https://github.com/kabirak2/-purg-e-ngine-"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <motion.button
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.95 }}
+    className="px-6 py-3 bg-blue-500 rounded-lg mb-8"
+  >
+    Visit
+  </motion.button>
+</a>
 
-      {fact && (
+      {/* {fact && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -86,7 +148,7 @@ export default function NarrativeEngine() {
         >
           {fact}
         </motion.div>
-      )}
+      )} */}
     </motion.main>
   );
 }
